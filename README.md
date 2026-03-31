@@ -206,17 +206,15 @@ Para compilar manualmente:
 npx tsc
 ```
 
-# EA Exercise - JWT
+# EA Exercise - Websockets
 # Tasques completades:
-Estendre el *payload* del JWT per incloure informació d'autorització per rols.
-Crear *middleware* de verificació de rols al servidor.
-Restringir l'accés a endpoints crítics segons el privilegi de l'usuari.
-Afegir el component
+Gestionar l'estat global de connexions al servidor Node.js.
+Implementar la difusió (broadcasting) de llistes d'estat a tots els clients
 
 # Preguntes de reflexió:
-1. Què passaria si un usuari canvia el seu rol a "admin" manualment dins del token al navegador? El servidor ho detectaria?
-Resposta: Si ho detectaria ja que no esta canviant la "firma",només el payload.
-2. Per què és millor guardar el rol al token en lloc de consultar la base de dades a cada petició a una ruta protegida?
-Resposta: Millor rendiment i escalabilitat.
+1. Què passaria si un mateix usuari obre el xat en dues pestanyes diferents? Com podríem evitar que el seu nom surti duplicat? Resposta: La solució es agrupar-ho per usuaris, no per sockets.
+
+2. Per què és millor que el servidor enviï la llista sencera cada vegada en lloc d'enviar només "usuari X s'ha connectat"? Resposta:enviar la lista completa asegura consistencia y simplifica el frontend
+
 # Ús de la IA:
-He utilitzat Copilot per compendre pas a pas el que anava fent i així entendre l'us i l'aplicació de JWT.
+He utilitzat Copilot per compendre pas a pas el que anava fent i així entendre l'us i l'aplicació de Websockets.
