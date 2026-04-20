@@ -6,6 +6,7 @@ import { AddressInfo } from 'net';
 import { config } from './config/config';
 import Logging from './library/Logging';
 import organizacionRoutes from './routes/Organizacion';
+import recordRoutes from './routes/Record';
 import usuarioRoutes from './routes/Usuario';
 import authRoutes from './routes/Auth';
 import swaggerUi from 'swagger-ui-express';
@@ -55,6 +56,8 @@ const StartServer = () => {
 
     /** Routes */
     router.use('/organizaciones', organizacionRoutes);
+    router.use('/records', recordRoutes);
+    router.use('/registros', recordRoutes);
     router.use('/usuarios', usuarioRoutes);
     router.use('/auth', authRoutes);
 

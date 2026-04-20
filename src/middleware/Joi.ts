@@ -36,7 +36,7 @@ export const Schemas = {
             email: Joi.string().email().required(),
             password: Joi.string().min(6).required(),
             role: Joi.string().valid('user', 'admin').optional()
-        }),
+        }).rename('organization', 'organizacion', { ignoreUndefined: true }),
         update: Joi.object<IUsuario>({
             organizacion: Joi.alternatives()
                 .try(Joi.string().regex(/^[0-9a-fA-F]{24}$/), Joi.valid(null))
@@ -45,7 +45,9 @@ export const Schemas = {
             email: Joi.string().email().optional(),
             password: Joi.string().min(6).optional(),
             role: Joi.string().valid('user', 'admin').optional()
-        }).min(1),
+        })
+            .rename('organization', 'organizacion', { ignoreUndefined: true })
+            .min(1),
         login: Joi.object({
             email: Joi.string().email().required(),
             password: Joi.string().required()
